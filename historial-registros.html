@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historial de Registros</title>
+  <link rel="stylesheet" href="historial.css">
+  <link rel="stylesheet" href="style-modal-detalle.css">
+</head>
+
+<body>
+  <div class="main-wrapper">
+    <header class="header-section">
+      <h1 class="main-title">Registro de Alumnos Separados</h1>
+      <p class="main-description">Registra, consulta y gestiona las medidas de separación académica y disciplinaria.</p>
+    </header>
+
+    <!-- <nav class="tab-container">
+      <div class="tab-item" id="btn-nuevo">Nuevo Registro</div>
+      <div class="tab-item active" id="btn-historial">Historial de Registros</div>
+    </nav> -->
+
+    <nav class="tab-container">
+      <a href="index.html" class="tab-link " data-view="nuevo">Nuevo Registro</a>
+      <a href="historial-registros.html" class="tab-link active" data-view="historial">Historial de Registros</a>
+    </nav>
+
+    <div id="view-historial-registros">
+      <section class="table-card">
+        <div class="table-header-content">
+          <div class="table-title-group">
+            <h2 class="table-card-title">Historial de Registros</h2>
+            <p class="table-card-counter">3 registros en total</p>
+          </div>
+          <button class="btn-export">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Exportar CSV
+          </button>
+        </div>
+
+        <div class="custom-table-container">
+          <div class="table-grid-row header">
+            <div class="col-id">ID</div>
+            <div class="col-alumno">ALUMNO</div>
+            <div class="col-carrera">CARRERA</div>
+            <div class="col-tipo">TIPO DE SEPARACIÓN</div>
+            <div class="col-periodo">PERIODO</div>
+            <div class="col-doc">DOCUMENTO</div>
+            <div class="col-detalle">DETALLE</div>
+          </div>
+
+          <div class="table-grid-row body-row">
+            <div class="col-id"><span class="badge-id">EXP-2025-001</span></div>
+            <div class="col-alumno">
+              <p class="name">Carlos Alberto Sánchez Ríos</p>
+              <p class="sub-text">Cod. 2022100089</p>
+            </div>
+            <div class="col-carrera">Medicina Humana</div>
+            <div class="col-tipo">
+              <span class="status-badge-table red">
+                <span class="dot"></span> Separación Definitiva (Disciplinario)
+              </span>
+            </div>
+            <div class="col-periodo">2025-2</div>
+            <div class="col-doc">
+              <p class="doc-type">Resolución</p>
+              <p class="sub-text">N° 0234-2025</p>
+            </div>
+            <div class="col-detalle">
+              <button class="btn-icon-view">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M14.8897 14.3895C15.6814 13.5978 16.0772 12.6347 16.0772 11.5C16.0772 10.3653 15.6814 9.40217 14.8897 8.6105C14.098 7.81883 13.1349 7.423 12.0002 7.423C10.8655 7.423 9.90237 7.81883 9.1107 8.6105C8.31903 9.40217 7.9232 10.3653 7.9232 11.5C7.9232 12.6347 8.31903 13.5978 9.1107 14.3895C9.90237 15.1812 10.8655 15.577 12.0002 15.577C13.1349 15.577 14.098 15.1812 14.8897 14.3895ZM10.0877 13.4125C9.5627 12.8875 9.3002 12.25 9.3002 11.5C9.3002 10.75 9.5627 10.1125 10.0877 9.5875C10.6127 9.0625 11.2502 8.8 12.0002 8.8C12.7502 8.8 13.3877 9.0625 13.9127 9.5875C14.4377 10.1125 14.7002 10.75 14.7002 11.5C14.7002 12.25 14.4377 12.8875 13.9127 13.4125C13.3877 13.9375 12.7502 14.2 12.0002 14.2C11.2502 14.2 10.6127 13.9375 10.0877 13.4125ZM6.2242 16.8152C4.4787 15.6923 3.08545 14.2148 2.04445 12.3828C1.96112 12.2391 1.9002 12.0945 1.8617 11.949C1.82337 11.8035 1.8042 11.6538 1.8042 11.5C1.8042 11.3462 1.82337 11.1965 1.8617 11.051C1.9002 10.9055 1.96112 10.7609 2.04445 10.6172C3.08545 8.78525 4.4787 7.30775 6.2242 6.18475C7.9697 5.06158 9.89503 4.5 12.0002 4.5C14.1054 4.5 16.0307 5.06158 17.7762 6.18475C19.5217 7.30775 20.9149 8.78525 21.9559 10.6172C22.0393 10.7609 22.1002 10.9055 22.1387 11.051C22.177 11.1965 22.1962 11.3462 22.1962 11.5C22.1962 11.6538 22.177 11.8035 22.1387 11.949C22.1002 12.0945 22.0393 12.2391 21.9559 12.3828C20.9149 14.2148 19.5217 15.6923 17.7762 16.8152C16.0307 17.9384 14.1054 18.5 12.0002 18.5C9.89503 18.5 7.9697 17.9384 6.2242 16.8152Z"
+                    fill="#0F848F" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-grid-row body-row">
+            <div class="col-id"><span class="badge-id">EXP-2025-002</span></div>
+            <div class="col-alumno">
+              <p class="name">Diego Alejandro Hernando Ramos Luna</p>
+              <p class="sub-text">Cod. 2021500678</p>
+            </div>
+            <div class="col-carrera">Administración en Turismo y Hotelería</div>
+            <div class="col-tipo">
+              <span class="status-badge-table teal">
+                <span class="dot"></span> Separación Temporal - Por fechas
+              </span>
+            </div>
+            <div class="col-periodo">2025-2</div>
+            <div class="col-doc">
+              <p class="doc-type">Oficio</p>
+              <p class="sub-text">N° 0089-2025</p>
+            </div>
+            <div class="col-detalle">
+              <button class="btn-icon-view">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M14.8897 14.3895C15.6814 13.5978 16.0772 12.6347 16.0772 11.5C16.0772 10.3653 15.6814 9.40217 14.8897 8.6105C14.098 7.81883 13.1349 7.423 12.0002 7.423C10.8655 7.423 9.90237 7.81883 9.1107 8.6105C8.31903 9.40217 7.9232 10.3653 7.9232 11.5C7.9232 12.6347 8.31903 13.5978 9.1107 14.3895C9.90237 15.1812 10.8655 15.577 12.0002 15.577C13.1349 15.577 14.098 15.1812 14.8897 14.3895ZM10.0877 13.4125C9.5627 12.8875 9.3002 12.25 9.3002 11.5C9.3002 10.75 9.5627 10.1125 10.0877 9.5875C10.6127 9.0625 11.2502 8.8 12.0002 8.8C12.7502 8.8 13.3877 9.0625 13.9127 9.5875C14.4377 10.1125 14.7002 10.75 14.7002 11.5C14.7002 12.25 14.4377 12.8875 13.9127 13.4125C13.3877 13.9375 12.7502 14.2 12.0002 14.2C11.2502 14.2 10.6127 13.9375 10.0877 13.4125ZM6.2242 16.8152C4.4787 15.6923 3.08545 14.2148 2.04445 12.3828C1.96112 12.2391 1.9002 12.0945 1.8617 11.949C1.82337 11.8035 1.8042 11.6538 1.8042 11.5C1.8042 11.3462 1.82337 11.1965 1.8617 11.051C1.9002 10.9055 1.96112 10.7609 2.04445 10.6172C3.08545 8.78525 4.4787 7.30775 6.2242 6.18475C7.9697 5.06158 9.89503 4.5 12.0002 4.5C14.1054 4.5 16.0307 5.06158 17.7762 6.18475C19.5217 7.30775 20.9149 8.78525 21.9559 10.6172C22.0393 10.7609 22.1002 10.9055 22.1387 11.051C22.177 11.1965 22.1962 11.3462 22.1962 11.5C22.1962 11.6538 22.177 11.8035 22.1387 11.949C22.1002 12.0945 22.0393 12.2391 21.9559 12.3828C20.9149 14.2148 19.5217 15.6923 17.7762 16.8152C16.0307 17.9384 14.1054 18.5 12.0002 18.5C9.89503 18.5 7.9697 17.9384 6.2242 16.8152Z"
+                    fill="#0F848F" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-grid-row body-row">
+            <div class="col-id"><span class="badge-id">EXP-2024-015</span></div>
+            <div class="col-alumno">
+              <p class="name">Valentina Suárez Morales</p>
+              <p class="sub-text">Cod. 2019200678</p>
+            </div>
+            <div class="col-carrera">Psicología</div>
+            <div class="col-tipo">
+              <span class="status-badge-table amber">
+                <span class="dot"></span> Separación Indefinida
+              </span>
+            </div>
+            <div class="col-periodo">2024-2</div>
+            <div class="col-doc">
+              <p class="doc-type">Memo</p>
+              <p class="sub-text">N° 0156-2024</p>
+            </div>
+            <div class="col-detalle">
+              <button class="btn-icon-view">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M14.8897 14.3895C15.6814 13.5978 16.0772 12.6347 16.0772 11.5C16.0772 10.3653 15.6814 9.40217 14.8897 8.6105C14.098 7.81883 13.1349 7.423 12.0002 7.423C10.8655 7.423 9.90237 7.81883 9.1107 8.6105C8.31903 9.40217 7.9232 10.3653 7.9232 11.5C7.9232 12.6347 8.31903 13.5978 9.1107 14.3895C9.90237 15.1812 10.8655 15.577 12.0002 15.577C13.1349 15.577 14.098 15.1812 14.8897 14.3895ZM10.0877 13.4125C9.5627 12.8875 9.3002 12.25 9.3002 11.5C9.3002 10.75 9.5627 10.1125 10.0877 9.5875C10.6127 9.0625 11.2502 8.8 12.0002 8.8C12.7502 8.8 13.3877 9.0625 13.9127 9.5875C14.4377 10.1125 14.7002 10.75 14.7002 11.5C14.7002 12.25 14.4377 12.8875 13.9127 13.4125C13.3877 13.9375 12.7502 14.2 12.0002 14.2C11.2502 14.2 10.6127 13.9375 10.0877 13.4125ZM6.2242 16.8152C4.4787 15.6923 3.08545 14.2148 2.04445 12.3828C1.96112 12.2391 1.9002 12.0945 1.8617 11.949C1.82337 11.8035 1.8042 11.6538 1.8042 11.5C1.8042 11.3462 1.82337 11.1965 1.8617 11.051C1.9002 10.9055 1.96112 10.7609 2.04445 10.6172C3.08545 8.78525 4.4787 7.30775 6.2242 6.18475C7.9697 5.06158 9.89503 4.5 12.0002 4.5C14.1054 4.5 16.0307 5.06158 17.7762 6.18475C19.5217 7.30775 20.9149 8.78525 21.9559 10.6172C22.0393 10.7609 22.1002 10.9055 22.1387 11.051C22.177 11.1965 22.1962 11.3462 22.1962 11.5C22.1962 11.6538 22.177 11.8035 22.1387 11.949C22.1002 12.0945 22.0393 12.2391 21.9559 12.3828C20.9149 14.2148 19.5217 15.6923 17.7762 16.8152C16.0307 17.9384 14.1054 18.5 12.0002 18.5C9.89503 18.5 7.9697 17.9384 6.2242 16.8152Z"
+                    fill="#0F848F" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="table-footer">
+          <div class="pagination-info">Mostrando 1 - 3 de 3 entradas</div>
+          <div class="pagination-nav">
+            <button class="page-arrow">&lt;</button>
+            <button class="page-num active">1</button>
+            <button class="page-num">2</button>
+            <button class="page-num">3</button>
+            <span class="page-dots">...</span>
+            <button class="page-num">8</button>
+            <button class="page-arrow">&gt;</button>
+          </div>
+        </footer>
+      </section>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>

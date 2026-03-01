@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle de Registro</title>
+  <link rel="stylesheet" href="style-modal-detalle.css">
+</head>
+
+<body>
+  <!-- <div id="modalAlerta" class="modal-overlay hidden"> -->
+  <div id="modalAlerta" class="modal-overlay">
+
+    <div class="modal-alert-box modal-red" id="modalAlertContainer">
+
+      <header class="alert-header">
+        <div class="alert-header-main">
+          <div class="alert-icon-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <div class="alert-header-text">
+            <div class="alert-badge-top">
+              <span class="badge-tag">ALERTA CRÍTICA</span>
+              <span class="badge-system">Sistema SIGU / Web — Módulo de Matrícula</span>
+            </div>
+            <h2 class="alert-title">Alumno con restricción de matrícula detectado</h2>
+          </div>
+        </div>
+        <button class="alert-btn-close" id="btnCloseAlerta">&times;</button>
+      </header>
+
+      <div class="alert-modal-body">
+        <div class="lock-message-box">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M21.73 18L13.73 4C13.5556 3.69221 13.3026 3.43619 12.9969 3.25807C12.6912 3.07995 12.3438 2.98611 11.99 2.98611C11.6362 2.98611 11.2887 3.07995 10.9831 3.25807C10.6774 3.43619 10.4244 3.69221 10.25 4L2.24999 18C2.07367 18.3054 1.98122 18.6519 1.982 19.0045C1.98278 19.3571 2.07677 19.7033 2.25444 20.0078C2.43211 20.3124 2.68714 20.5646 2.99369 20.7388C3.30023 20.9131 3.6474 21.0032 3.99999 21H20C20.3509 20.9996 20.6955 20.907 20.9993 20.7313C21.303 20.5556 21.5552 20.3031 21.7305 19.9991C21.9058 19.6951 21.998 19.3504 21.9979 18.9995C21.9978 18.6486 21.9054 18.3039 21.73 18Z"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M12 9V13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M12 17H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+          <div class="lock-text">
+            <p class="lock-title">Este alumno NO puede proceder con la matrícula</p>
+            <p class="lock-desc">El sistema ha detectado que el estudiante se encuentra bajo una medida de <strong
+                id="txtTipoSeparacion">Separación Definitiva (Disciplinario)</strong>. El proceso de matrícula ha sido
+              bloqueado automáticamente.</p>
+          </div>
+        </div>
+
+        <div class="alert-student-profile">
+          <div class="profile-avatar">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <line x1="18" y1="8" x2="23" y2="13"></line>
+              <line x1="23" y1="8" x2="18" y2="13"></line>
+            </svg>
+          </div>
+          <div class="profile-details">
+            <p class="student-fullname">Juan Carlos Rodríguez Pérez</p>
+            <p class="student-meta">Código: <strong>2024002150</strong> | Carrera: <strong>Medicina Humana</strong></p>
+          </div>
+        </div>
+
+        <div class="technical-details-box">
+          <h3 class="technical-label">DETALLES DE LA RESTRICCIÓN</h3>
+          <div class="technical-grid">
+            <div class="tech-item">
+              <span class="tech-label">Tipo de Separación</span>
+              <span class="tech-value status-text" id="valTipoSeparacion">Separación Definitiva (Disciplinario)</span>
+            </div>
+            <div class="tech-item">
+              <span class="tech-label">Periodo Registrado</span>
+              <span class="tech-value">2025-2</span>
+            </div>
+            <div class="tech-item">
+              <span class="tech-label">Documento Sustento</span>
+              <span class="tech-value doc-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                Resolución N° 0234-2025
+              </span>
+            </div>
+            <div class="tech-item">
+              <span class="tech-label">Fecha de Registro</span>
+              <span class="tech-value">20/02/2025</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-status-badge">
+          <span class="status-dot"></span>
+          <span id="txtEstadoFinal">Restricción permanente — No levantable</span>
+        </div>
+      </div>
+
+      <footer class="alert-footer">
+        <button class="btn-alert-close" id="btnCancelAlerta">Cerrar</button>
+        <button class="btn-alert-edit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+          Editar
+        </button>
+      </footer>
+    </div>
+  </div>
+</body>
+
+</html>

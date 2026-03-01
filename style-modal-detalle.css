@@ -1,0 +1,370 @@
+/* 1. IMPORTACIÓN DE FUENTES */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Roboto:wght@400;500;700&display=swap');
+
+/* 2. OVERLAY (CENTRE TOTAL) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(34, 34, 34, 0.6);
+    /* Fondo oscuro semitransparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* 3. CONTENEDOR PRINCIPAL DEL MODAL */
+.modal-alert-box {
+    background-color: #FFFFFF;
+    width: 100%;
+    max-width: 620px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    font-family: 'Roboto', sans-serif;
+    /* Fuente base */
+}
+
+/* 4. CABECERA Y VARIANTES DE COLOR */
+.alert-header {
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.alert-header-main {
+    display: flex;
+    gap: 16px;
+}
+
+.alert-icon-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    flex-shrink: 0;
+}
+
+.alert-title {
+    font-family: 'Lato', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* Badge Superior en Header */
+.alert-badge-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.badge-tag {
+    background-color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.badge-system {
+    font-size: 11px;
+    color: #FFFFFF;
+    opacity: 0.9;
+}
+
+/* Botón Cerrar (X) */
+.alert-btn-close {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #FFFFFF;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+}
+
+/* 5. CUERPO DEL MODAL */
+.alert-modal-body {
+    padding: 24px;
+}
+
+/* Cuadro de Mensaje de Bloqueo */
+.lock-message-box {
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.lock-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin: 0 0 4px 0;
+}
+
+.lock-desc {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #708599;
+    margin: 0;
+}
+
+/* Perfil del Estudiante */
+.alert-student-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.profile-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.student-fullname {
+    font-size: 16px;
+    font-weight: 700;
+    color: #222222;
+    margin: 0;
+}
+
+.student-meta {
+    font-size: 12px;
+    color: #708599;
+    margin: 4px 0 0 0;
+}
+
+/* Caja de Detalles Técnicos (Fondo Gris) */
+.technical-details-box {
+    background-color: #F1F3F5;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.technical-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #708599;
+    margin: 0 0 16px 0;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.technical-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+}
+
+.tech-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tech-label {
+    font-size: 12px;
+    color: #8E9EAE;
+}
+
+.tech-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: #222222;
+}
+
+.doc-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Badge Inferior de Estado */
+.footer-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+/* 6. PIE DE PÁGINA (BOTONES) */
+.alert-footer {
+    background-color: #F8FAFC;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btn-alert-close {
+    background-color: #E9ECEF;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: #222222;
+    cursor: pointer;
+    font-family: 'Roboto', sans-serif;
+}
+
+.btn-alert-edit {
+    background-color: #222222;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* 7. LÓGICA DE COLORES POR CLASE MODIFICADORA */
+
+/* ROJO - Separación Definitiva */
+.modal-red .alert-header {
+    background-color: #FF5252;
+}
+
+.modal-red .badge-tag {
+    color: #FF5252;
+}
+
+.modal-red .alert-icon-circle {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.modal-red .lock-message-box {
+    background-color: #FFF5F5;
+    border: 1px solid #FFEBEB;
+    color: #EF4444;
+}
+
+.modal-red .profile-avatar {
+    background-color: #FFF5F5;
+    color: #EF4444;
+}
+
+.modal-red .status-text {
+    color: #EF4444;
+}
+
+.modal-red .footer-status-badge {
+    background-color: #FFF5F5;
+    color: #EF4444;
+}
+
+.modal-red .status-dot {
+    background-color: #EF4444;
+}
+
+/* TURQUESA - Separación Temporal */
+.modal-teal .alert-header {
+    background-color: #0F848F;
+}
+
+.modal-teal .badge-tag {
+    color: #0F848F;
+}
+
+.modal-teal .alert-icon-circle {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.modal-teal .lock-message-box {
+    background-color: #F0FAFA;
+    border: 1px solid #B2E2E6;
+    color: #0F848F;
+}
+
+.modal-teal .profile-avatar {
+    background-color: #F0FAFA;
+    color: #0F848F;
+}
+
+.modal-teal .status-text {
+    color: #0F848F;
+}
+
+.modal-teal .footer-status-badge {
+    background-color: #F0FAFA;
+    color: #0F848F;
+}
+
+.modal-teal .status-dot {
+    background-color: #0F848F;
+}
+
+/* ÁMBAR - Separación Indefinida */
+.modal-amber .alert-header {
+    background-color: #D97706;
+}
+
+.modal-amber .badge-tag {
+    color: #D97706;
+}
+
+.modal-amber .alert-icon-circle {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.modal-amber .lock-message-box {
+    background-color: #FFFBEB;
+    border: 1px solid #FEF3C7;
+    color: #D97706;
+}
+
+.modal-amber .profile-avatar {
+    background-color: #FFFBEB;
+    color: #D97706;
+}
+
+.modal-amber .status-text {
+    color: #D97706;
+}
+
+.modal-amber .footer-status-badge {
+    background-color: #FFFBEB;
+    color: #D97706;
+}
+
+.modal-amber .status-dot {
+    background-color: #D97706;
+}
+
+/* 8. UTILITARIOS */
+.hidden {
+    display: none !important;
+}

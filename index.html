@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Alumnos Separados - Wiener</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="style-modal-confirm.css">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Roboto:wght@400;500&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="main-wrapper">
+    <header class="header-section">
+      <h1 class="main-title">Registro de Alumnos Separados</h1>
+      <p class="main-description">Registra, consulta y gestiona las medidas de separación académica y disciplinaria.</p>
+    </header>
+
+    <!-- <nav class="tab-container">
+      <div class="tab-item active" id="btn-nuevo">Nuevo Registro</div>
+      <div class="tab-item" id="btn-historial">Historial de Registros</div>
+    </nav> -->
+
+    <nav class="tab-container">
+      <a href="index.html" class="tab-link active" data-view="nuevo">Nuevo Registro</a>
+      <a href="historial-registros.html" class="tab-link" data-view="historial">Historial de Registros</a>
+    </nav>
+
+    <div id="vista-nuevo" class="seccion-vista">
+    </div>
+
+    <div id="vista-historial" class="seccion-vista" style="display: none;">
+    </div>
+
+    <div id="view-nuevo-registro">
+      <section class="form-card">
+        <div class="card-header">
+          <div class="icon-circle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 15 15" fill="none">
+              <path
+                d="M11.875 13.125V11.875C11.875 11.212 11.6116 10.5761 11.1428 10.1072C10.6739 9.63839 10.038 9.375 9.375 9.375H5.625C4.96196 9.375 4.32607 9.63839 3.85723 10.1072C3.38839 10.5761 3.125 11.212 3.125 11.875V13.125"
+                stroke="#0F848F" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+              <path
+                d="M7.5 6.875C8.88071 6.875 10 5.75571 10 4.375C10 2.99429 8.88071 1.875 7.5 1.875C6.11929 1.875 5 2.99429 5 4.375C5 5.75571 6.11929 6.875 7.5 6.875Z"
+                stroke="#0F848F" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="header-text">
+            <h2>Identificación del Estudiante</h2>
+            <span>Busca al alumno por código para cargar su información</span>
+          </div>
+        </div>
+
+        <div class="search-box-container">
+          <div class="search-input-wrapper">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8E9EAE"
+              stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" class="search-input" placeholder="Ingresa el código del alumno...">
+          </div>
+          <button class="btn-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            Buscar
+          </button>
+        </div>
+
+        <div class="student-info-panel">
+          <div class="avatar-display">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#708599" stroke-width="1.5">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <div class="student-data-content">
+            <div class="name-status-row">
+              <span class="student-name">Juan Carlos Rodríguez Pérez</span>
+              <span class="status-badge">Activo</span>
+            </div>
+            <p class="student-id-dni">Código: 2024002150 | DNI: 72345678</p>
+
+            <div class="info-grid">
+              <div class="info-item">
+                <label>NOMBRES Y APELLIDOS</label>
+                <div class="read-only-box">Juan Carlos Rodríguez Pérez</div>
+              </div>
+              <div class="info-item">
+                <label>CARRERA</label>
+                <div class="read-only-box">Medicina Humana</div>
+              </div>
+              <div class="info-item">
+                <label>MODALIDAD</label>
+                <div class="read-only-box">Presencial</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <div class="card-header">
+          <div class="icon-circle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 15 15" fill="none">
+              <path d="M7.5 4.375V13.125" stroke="#0F848F" stroke-width="1.25" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M1.875 11.25C1.70924 11.25 1.55027 11.1842 1.43306 11.0669C1.31585 10.9497 1.25 10.7908 1.25 10.625V2.5C1.25 2.33424 1.31585 2.17527 1.43306 2.05806C1.55027 1.94085 1.70924 1.875 1.875 1.875H5C5.66304 1.875 6.29893 2.13839 6.76777 2.60723C7.23661 3.07607 7.5 3.71196 7.5 4.375C7.5 3.71196 7.76339 3.07607 8.23223 2.60723C8.70107 2.13839 9.33696 1.875 10 1.875H13.125C13.2908 1.875 13.4497 1.94085 13.5669 2.05806C13.6842 2.17527 13.75 2.33424 13.75 2.5V10.625C13.75 10.7908 13.6842 10.9497 13.5669 11.0669C13.4497 11.1842 13.2908 11.25 13.125 11.25H9.375C8.87772 11.25 8.40081 11.4475 8.04917 11.7992C7.69754 12.1508 7.5 12.6277 7.5 13.125C7.5 12.6277 7.30246 12.1508 6.95083 11.7992C6.59919 11.4475 6.12228 11.25 5.625 11.25H1.875Z"
+                stroke="#0F848F" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="header-text">
+            <h2>Configuración de Separación</h2>
+            <span>Define el periodo, tipo y vigencia de la medida</span>
+          </div>
+        </div>
+
+        <div class="grid-2-cols">
+          <div class="input-item">
+            <label class="req">Periodo</label>
+            <select>
+              <option>2025-2 (activo)</option>
+              <option>2025-1</option>
+              <option>2024-2</option>
+            </select>
+            <span class="sub-label">Periodo activo: <strong>2025-2</strong></span>
+          </div>
+          <div class="input-item">
+            <label class="req">Tipo de Separación</label>
+            <select id="select-tipo-separacion">
+              <option value="">Seleccione un tipo</option>
+              <option value="def-aca">Separación Definitiva - Académico</option>
+              <option value="def-dis">Separación Definitiva - Disciplinario</option>
+              <option value="indef">Separación Indefinida</option>
+              <option value="temp-per">Separación Temporal - Periodo</option>
+              <option value="temp-fec">Separación Temporal - Por fechas</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="vigenciaContainer" class="hidden">
+          <hr class="divider-line">
+          <label id="vigenciaTitle" class="section-subtitle">Vigencia por Periodo</label>
+          <div class="grid-2-cols">
+            <div id="inputDesde">
+              <label class="req">Desde</label>
+              <div id="container-desde"><select class="input-vigencia">
+                  <option>Seleccione inicio</option>
+                </select></div>
+            </div>
+            <div id="inputHasta">
+              <label class="req">Hasta</label>
+              <div id="container-hasta"><select class="input-vigencia">
+                  <option>Seleccione fin</option>
+                </select></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <div class="card-header">
+          <div class="icon-circle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 15 15" fill="none">
+              <path
+                d="M9.375 1.25H3.75C3.41848 1.25 3.10054 1.3817 2.86612 1.61612C2.6317 1.85054 2.5 2.16848 2.5 2.5V12.5C2.5 12.8315 2.6317 13.1495 2.86612 13.3839C3.10054 13.6183 3.41848 13.75 3.75 13.75H11.25C11.5815 13.75 11.8995 13.6183 12.1339 13.3839C12.3683 13.1495 12.5 12.8315 12.5 12.5V4.375L9.375 1.25Z"
+                stroke="#0F848F" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M8.75 1.25V3.75C8.75 4.08152 8.8817 4.39946 9.11612 4.63388C9.35054 4.8683 9.66848 5 10 5H12.5"
+                stroke="#0F848F" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M6.25 5.625H5" stroke="#0F848F" stroke-width="1.25" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M10 8.125H5" stroke="#0F848F" stroke-width="1.25" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M10 10.625H5" stroke="#0F848F" stroke-width="1.25" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="header-text">
+            <h2>Sustento y Documentación</h2>
+            <span>Adjunta el documento que respalda la medida de separación</span>
+          </div>
+        </div>
+
+        <div class="grid-2-cols">
+          <div class="input-item">
+            <label class="req">Tipo de Documento</label>
+            <select>
+              <option>Seleccione tipo de documento</option>
+              <option>Resolución</option>
+              <option>Oficio</option>
+              <option>Carta</option>
+              <option>Memo</option>
+            </select>
+          </div>
+          <div class="input-item">
+            <label class="req">N° de Documento</label>
+            <input type="text" placeholder="Ej: 0234-2025-DIGA">
+          </div>
+        </div>
+
+        <div class="input-item full-width">
+          <label>Detalle / Comentarios adicionales</label>
+          <textarea maxlength="500"
+            placeholder="Describa brevemente los motivos o circunstancias de la separación..."></textarea>
+          <div class="counter" id="char-counter">0 / 500 caracteres</div>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <span class="required-legend"><span style="color: #d93025;">*</span> Campos obligatorios</span>
+        <div class="button-group">
+          <button class="btn-secondary">Limpiar</button>
+          <button class="btn-main">Registrar Separación</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
